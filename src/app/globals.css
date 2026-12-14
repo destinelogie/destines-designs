@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
@@ -19,12 +20,14 @@ body {
   background: #FAF9FF;
   color: var(--black);
   font-family: 'Poppins', sans-serif;
-}
+} to
 
 a {
   color: inherit;
   text-decoration: none;
 }
+
+/* NAVIGATION */
 
 .navbar {
   height: 88px;
@@ -36,15 +39,19 @@ a {
 }
 
 .logo {
-  font-family: 'League Spartan', sans-serif;
-  font-size: 43px;
-  font-weight: 800;
-  letter-spacing: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
 }
 
-.logo span,
-.section-heading h2 span {
-  color: var(--eggplant);
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -64,6 +71,8 @@ a {
   padding: 12px 20px;
   border-radius: 30px;
 }
+
+/* HERO */
 
 .hero {
   min-height: 650px;
@@ -139,20 +148,30 @@ a {
   margin-left: 8px;
 }
 
+/* HERO LOGO DECORATION */
+
 .hero-decoration {
   position: absolute;
-  right: -20px;
-  bottom: -130px;
-  font-family: 'League Spartan', sans-serif;
-  font-size: 480px;
-  line-height: 1;
-  font-weight: 800;
-  color: #F0EEFF;
+  width: 220px;
+  height: 220px;
+  right: 5%;
+  bottom: 5%;
+  font-size: initial;
+  opacity: 0.12;
   pointer-events: none;
 }
 
+.hero-decoration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* INTRODUCTION */
+
 .intro {
-  background: var(--lavender);
+  background-image: linear-gradient(to bottom right, #DEDBFF, white);
   padding: 110px 12%;
 }
 
@@ -178,6 +197,8 @@ a {
   margin-left: auto;
 }
 
+/* PORTFOLIO */
+
 .work-section {
   padding: 110px 7%;
 }
@@ -197,7 +218,11 @@ a {
   letter-spacing: -2px;
 }
 
-.section-heading>p {
+.section-heading h2 span {
+  color: var(--eggplant);
+}
+
+.section-heading > p {
   font-size: 12px;
   color: var(--muted);
 }
@@ -286,8 +311,10 @@ a {
   max-width: 220px;
 }
 
+/* SERVICES */
+
 .services {
-  background: #F0EEFF;
+  background-image: linear-gradient(to bottom right, #DEDBFF, white);
   padding: 110px 12%;
 }
 
@@ -308,7 +335,7 @@ a {
   border-bottom: 1px solid #D8D5EE;
 }
 
-.service-item>span {
+.service-item > span {
   color: var(--eggplant);
   font-size: 11px;
 }
@@ -325,10 +352,12 @@ a {
   line-height: 1.8;
 }
 
+/* CONTACT */
+
 .contact {
   position: relative;
   overflow: hidden;
-  background: var(--eggplant);
+  background-image: linear-gradient(to bottom right, #3C358F, black);
   color: white;
   padding: 110px 12%;
 }
@@ -360,15 +389,27 @@ a {
   letter-spacing: 1px;
 }
 
+/* CONTACT LOGO DECORATION */
+
 .contact-decoration {
   position: absolute;
-  right: 3%;
-  bottom: -100px;
-  font-family: 'League Spartan', sans-serif;
-  font-size: 350px;
-  font-weight: 800;
-  color: #514BA0;
+  width: 180px;
+  height: 180px;
+  right: 5%;
+  bottom: 0;
+  font-size: initial;
+  opacity: 0.15;
+  pointer-events: none;
 }
+
+.contact-decoration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* FOOTER */
 
 footer {
   min-height: 100px;
@@ -384,10 +425,17 @@ footer p {
   color: var(--muted);
 }
 
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 650px) {
   .navbar {
     height: 72px;
     padding: 0 5%;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
   }
 
   .nav-links {
@@ -430,8 +478,10 @@ footer p {
   }
 
   .hero-decoration {
-    font-size: 300px;
-    bottom: -65px;
+    width: 130px;
+    height: 130px;
+    right: -15px;
+    bottom: 10px;
   }
 
   .intro,
@@ -481,7 +531,7 @@ footer p {
     margin: 0;
   }
 
-  .service-item>span:last-child {
+  .service-item > span:last-child {
     grid-column: 3;
     grid-row: 1;
   }
@@ -489,6 +539,12 @@ footer p {
   .contact h2 {
     font-size: 60px;
     letter-spacing: -2px;
+  }
+
+  .contact-decoration {
+    width: 110px;
+    height: 110px;
+    right: -10px;
   }
 
   footer {

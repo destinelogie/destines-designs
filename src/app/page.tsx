@@ -61,9 +61,9 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-decoration">
-          <span>d.</span>
-        </div>
+        <div className="hero-decoration" aria-hidden="true">
+            <img src="/destines-logo-dark.svg" alt="" />
+            </div>
       </section>
 
       <section className="intro" id="about">
@@ -140,11 +140,15 @@ export default function Home() {
         <a href="mailto:hello@destinesdesigns.com" className="contact-link">
           START A PROJECT ↗
         </a>
-        <div className="contact-decoration">d.</div>
+        <div className="contact-decoration" aria-hidden="true">
+            <img src="/destines-logo-light.svg" alt="" />
+            </div>
       </section>
 
       <footer>
-        <a href="#" className="logo">d<span>.</span></a>
+        <a href="#" className="logo">
+            <img src="/destines-logo-dark.svg" alt="Destine's Designs" />
+            </a>
         <p>Thoughtfully designed. Intentionally made.</p>
         <p>© 2026 Destine's Designs</p>
       </footer>
