@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 
 const projects = [
   // FEATURED BRAND IDENTITY
@@ -8,6 +11,7 @@ const projects = [
     type: "concept",
     description: "A fresh, vibrant visual identity built around personality and colour.",
     className: "project-citrus",
+    image: "/projects/citrus.jpg",
   },
 
   // CLIENT WORK
@@ -82,6 +86,7 @@ const projects = [
     type: "client",
     description: "A visual design project created for a client.",
     className: "project-minus-forty-five",
+    image: "/projects/minus-forty-five.png",
   },
   {
     number: "11",
@@ -214,6 +219,7 @@ const projects = [
     type: "concept",
     description: "An independently developed creative branding concept.",
     className: "project-tiger-cove",
+    image: "/projects/tiger-cove.jpg",
   },
   {
     number: "27",
@@ -222,6 +228,7 @@ const projects = [
     type: "concept",
     description: "An independently developed creative branding concept.",
     className: "project-scoops",
+    image: "/projects/scoops.jpg",
   },
   {
     number: "28",
@@ -243,6 +250,20 @@ const projects = [
 
 
 export default function Home() {
+  const [activeFilter, setActiveFilter] = useState("all");
+
+  const filters = [
+    { label: "All Work", value: "all" },
+    { label: "Client Work", value: "client" },
+    { label: "Logo Revamps", value: "revamp" },
+    { label: "Concept Projects", value: "concept" },
+  ];
+
+  const filteredProjects = projects.filter(
+    (project) =>
+      activeFilter === "all" || project.type === activeFilter
+  );
+
   return (
     <main>
       <nav className="navbar">
@@ -299,6 +320,7 @@ export default function Home() {
         </p>
       </section>
 
+
       <section className="work-section" id="work">
         <div className="section-heading">
           <div>
@@ -308,25 +330,54 @@ export default function Home() {
           <p>A collection of identities, ideas and digital experiences.</p>
         </div>
 
+        <div className="project-filters">
+          {filters.map((filter) => (
+            <button
+              key={filter.value}
+              type="button"
+              className={`filter-button ${activeFilter === filter.value ? "active" : ""
+                }`}
+              onClick={() => setActiveFilter(filter.value)}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
         <div className="project-grid">
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <article className="project-card" key={project.number}>
               <div className={`project-image ${project.className}`}>
+                {project.image ? (
+                  <img
+                    className="project-thumbnail"
+                    src={project.image}
+                    alt={`${project.name} project preview`}
+                  />
+                ) : (
+                  <div className="project-placeholder">
+                    <span>{project.name}</span>
+                  </div>
+                )}
+
                 <span className="project-number">{project.number}</span>
-                <span className="project-mark">{project.name}</span>
                 <span className="project-arrow">↗</span>
               </div>
+
               <div className="project-info">
                 <div>
                   <h3>{project.name}</h3>
                   <p>{project.category}</p>
                 </div>
-                <span className="project-description">{project.description}</span>
+                <span className="project-description">
+                  {project.description}
+                </span>
               </div>
             </article>
           ))}
         </div>
       </section>
+
 
       <section className="services" id="services">
         <p className="section-label">WHAT I CAN DO FOR YOU</p>
