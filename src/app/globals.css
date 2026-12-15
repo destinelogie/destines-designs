@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
@@ -21,7 +22,7 @@ body {
   font-family: 'Poppins', sans-serif;
 }
 
-to a {
+a {
   color: inherit;
   text-decoration: none;
 }
@@ -155,7 +156,6 @@ to a {
   height: 220px;
   right: 5%;
   bottom: 5%;
-  font-size: initial;
   opacity: 0.12;
   pointer-events: none;
 }
@@ -196,7 +196,7 @@ to a {
   margin-left: auto;
 }
 
-/* PORTFOLIO */
+/* PORTFOLIO SECTION */
 
 .work-section {
   padding: 110px 7%;
@@ -210,6 +210,7 @@ to a {
   gap: 20px;
 }
 
+.section-heading h1,
 .section-heading h2 {
   font-family: 'League Spartan', sans-serif;
   font-size: 65px;
@@ -217,37 +218,106 @@ to a {
   letter-spacing: -2px;
 }
 
+.section-heading h1 span,
 .section-heading h2 span {
   color: var(--eggplant);
 }
 
-.section-heading>p {
+.section-heading > p {
   font-size: 12px;
   color: var(--muted);
 }
 
+/* HOMEPAGE: SINGLE-COLUMN PROJECT ROWS */
+
 .project-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.project-card {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 45px 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(60, 53, 143, 0.15);
 }
 
 .project-card:first-child {
-  grid-column: span 2;
+  padding-top: 0;
 }
 
+.project-card-top {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: -18px;
+  color: var(--muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+}
+
+.project-number {
+  position: static;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.project-arrow {
+  position: static;
+  font-size: 18px;
+  color: var(--eggplant);
+  transition: transform 0.25s ease;
+}
+
+.project-card:hover .project-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* PROJECT IMAGES */
+
 .project-image {
-  min-height: 280px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 25px;
+  isolation: isolate;
+  padding: 0;
 }
 
-.project-card:first-child .project-image {
-  min-height: 390px;
+.project-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  z-index: -1;
+}
+
+.project-card:hover .project-thumbnail {
+  transform: scale(1.04);
+}
+
+.project-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #DEDBFF, #FFFFFF);
+  color: var(--eggplant);
+  font-family: 'League Spartan', sans-serif;
+  font-size: 30px;
+  text-align: center;
+  z-index: -1;
 }
 
 .project-citrus {
@@ -265,48 +335,103 @@ to a {
   color: #342C70;
 }
 
-.project-number {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  font-size: 10px;
-}
-
-.project-mark {
-  font-family: 'League Spartan', sans-serif;
-  font-size: clamp(38px, 7vw, 90px);
-  font-weight: 700;
-  text-align: center;
-}
-
-.project-arrow {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  font-size: 24px;
-}
+/* PROJECT INFORMATION */
 
 .project-info {
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 18px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
 }
 
 .project-info h3 {
   font-family: 'League Spartan', sans-serif;
-  font-size: 24px;
+  font-size: 32px;
   margin: 0 0 6px;
 }
 
 .project-info p,
 .project-description {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.8;
 }
 
 .project-description {
+  max-width: 350px;
+}
+
+/* VIEW ALL PROJECTS */
+
+.view-all-projects {
+  display: flex;
+  justify-content: center;
+  margin-top: 55px;
+}
+
+/* PORTFOLIO FILTERS */
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.filter-button {
+  padding: 11px 20px;
+  border: 1px solid rgba(60, 53, 143, 0.2);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--eggplant);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  background: var(--eggplant);
+  color: var(--white);
+}
+
+/* DEDICATED WORK PAGE: TWO-COLUMN GRID */
+
+.portfolio-page .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 45px 25px;
+}
+
+.portfolio-page .project-card {
+  display: block;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.portfolio-page .project-card-top {
+  margin-bottom: 12px;
+}
+
+.portfolio-page .project-image {
+  aspect-ratio: 4 / 3;
+}
+
+.portfolio-page .project-info {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 18px;
+}
+
+.portfolio-page .project-info h3 {
+  font-size: 24px;
+}
+
+.portfolio-page .project-description {
   max-width: 220px;
 }
 
@@ -334,7 +459,7 @@ to a {
   border-bottom: 1px solid #D8D5EE;
 }
 
-.service-item>span {
+.service-item > span {
   color: var(--eggplant);
   font-size: 11px;
 }
@@ -396,7 +521,6 @@ to a {
   height: 180px;
   right: 5%;
   bottom: 0;
-  font-size: initial;
   opacity: 0.15;
   pointer-events: none;
 }
@@ -424,7 +548,25 @@ footer p {
   color: var(--muted);
 }
 
-/* MOBILE RESPONSIVENESS */
+/* TABLET */
+
+@media (max-width: 768px) {
+  .portfolio-page .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 18px;
+  }
+
+  .portfolio-page .project-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .portfolio-page .project-description {
+    max-width: 100%;
+  }
+}
+
+/* MOBILE */
 
 @media (max-width: 650px) {
   .navbar {
@@ -498,26 +640,62 @@ footer p {
     flex-direction: column;
   }
 
+  .section-heading h1,
   .section-heading h2 {
     font-size: 48px;
   }
 
-  .project-grid {
+  /* Homepage project rows stack on mobile */
+
+  .project-card {
     grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 0;
   }
 
-  .project-card:first-child {
-    grid-column: span 1;
+  .project-card-top {
+    margin-bottom: -6px;
   }
 
-  .project-card:first-child .project-image,
   .project-image {
-    min-height: 250px;
+    aspect-ratio: 4 / 3;
   }
 
   .project-info {
-    flex-direction: column;
-    gap: 5px;
+    gap: 8px;
+  }
+
+  .project-info h3 {
+    font-size: 28px;
+  }
+
+  /* Portfolio page becomes one column on mobile */
+
+  .portfolio-page .project-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .portfolio-page .project-info {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .portfolio-page .project-info h3 {
+    font-size: 24px;
+  }
+
+  .portfolio-page .project-description {
+    max-width: 45%;
+  }
+
+  .project-filters {
+    gap: 8px;
+  }
+
+  .filter-button {
+    padding: 9px 14px;
+    font-size: 11px;
   }
 
   .service-item {
@@ -530,7 +708,7 @@ footer p {
     margin: 0;
   }
 
-  .service-item>span:last-child {
+  .service-item > span:last-child {
     grid-column: 3;
     grid-row: 1;
   }
@@ -556,113 +734,22 @@ footer p {
   }
 }
 
+/* SMALL MOBILE */
 
-/* PORTFOLIO FILTERS */
-
-.project-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 35px 0;
-}
-
-.filter-button {
-  padding: 11px 20px;
-  border: 1px solid rgba(60, 53, 143, 0.2);
-  border-radius: 30px;
-  background: transparent;
-  color: #3C358F;
-  font-family: "Poppins", sans-serif;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.filter-button:hover,
-.filter-button.active {
-  background: #3C358F;
-  color: #FFFFFF;
-}
-
-/* PROJECT IMAGES */
-
-.project-image {
-  position: relative;
-  overflow: hidden;
-  min-height: 280px;
-  isolation: isolate;
-}
-
-.project-thumbnail {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-  z-index: -1;
-}
-
-.project-card:hover .project-thumbnail {
-  transform: scale(1.05);
-}
-
-.project-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #DEDBFF, #FFFFFF);
-  color: #3C358F;
-  font-family: "League Spartan", sans-serif;
-  font-size: 30px;
-  text-align: center;
-  z-index: -1;
-}
-
-.project-number,
-.project-arrow {
-  position: relative;
-  z-index: 1;
-}
-
-.project-arrow {
-  transition: transform 0.25s ease;
-}
-
-.project-card:hover .project-arrow {
-  transform: translate(4px, -4px);
-}
-
-/* RESPONSIVE GALLERY */
-
-@media (max-width: 768px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 380px) {
+  .hero-top {
+    font-size: 6px;
   }
 
-  .project-image {
-    min-height: 220px;
-  }
-}
-
-@media (max-width: 520px) {
-  .project-grid {
-    grid-template-columns: 1fr;
+  .hero h1 {
+    font-size: 49px;
   }
 
-  .project-image {
-    min-height: 280px;
+  .portfolio-page .project-info {
+    flex-direction: column;
   }
 
-  .project-filters {
-    gap: 8px;
-  }
-
-  .filter-button {
-    padding: 9px 14px;
-    font-size: 11px;
+  .portfolio-page .project-description {
+    max-width: 100%;
   }
 }
