@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
@@ -223,7 +222,7 @@ a {
   color: var(--eggplant);
 }
 
-.section-heading > p {
+.section-heading>p {
   font-size: 12px;
   color: var(--muted);
 }
@@ -459,7 +458,7 @@ a {
   border-bottom: 1px solid #D8D5EE;
 }
 
-.service-item > span {
+.service-item>span {
   color: var(--eggplant);
   font-size: 11px;
 }
@@ -708,7 +707,7 @@ footer p {
     margin: 0;
   }
 
-  .service-item > span:last-child {
+  .service-item>span:last-child {
     grid-column: 3;
     grid-row: 1;
   }
@@ -751,5 +750,158 @@ footer p {
 
   .portfolio-page .project-description {
     max-width: 100%;
+  }
+}
+
+
+/* INDIVIDUAL PROJECT PAGES */
+
+.project-detail-hero {
+  padding: 55px 7% 90px;
+}
+
+.project-back-link {
+  display: inline-block;
+  margin-bottom: 65px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.project-back-link:hover {
+  color: var(--eggplant);
+}
+
+.project-detail-hero>.section-label {
+  margin-bottom: 18px;
+}
+
+.project-detail-hero h1 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: clamp(60px, 10vw, 120px);
+  line-height: .95;
+  letter-spacing: -5px;
+  margin: 0 0 20px;
+}
+
+.project-detail-hero h1 span {
+  color: var(--eggplant);
+}
+
+.project-detail-description {
+  max-width: 550px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 50px;
+}
+
+.project-detail-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #DEDBFF, #FFFFFF);
+  color: var(--eggplant);
+  font-family: 'League Spartan', sans-serif;
+  font-size: 50px;
+}
+
+.project-detail-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-detail-overview {
+  padding: 100px 12%;
+  background: linear-gradient(to bottom right, #DEDBFF, #FFFFFF);
+}
+
+.project-detail-overview h2 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: clamp(38px, 6vw, 68px);
+  max-width: 700px;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 25px 0;
+}
+
+.project-detail-overview>p:last-child {
+  max-width: 550px;
+  font-size: 13px;
+  color: #55516C;
+  line-height: 2;
+}
+
+.project-navigation {
+  padding: 65px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.project-navigation a:last-child {
+  text-align: right;
+}
+
+.project-navigation span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.project-navigation h3 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 25px;
+  margin: 12px 0;
+  transition: color 0.25s ease;
+}
+
+.project-navigation a:hover h3 {
+  color: var(--eggplant);
+}
+
+@media (max-width: 650px) {
+  .project-detail-hero {
+    padding: 35px 6% 65px;
+  }
+
+  .project-back-link {
+    margin-bottom: 50px;
+  }
+
+  .project-detail-hero h1 {
+    font-size: 58px;
+    letter-spacing: -3px;
+  }
+
+  .project-detail-description {
+    font-size: 12px;
+    margin-bottom: 35px;
+  }
+
+  .project-detail-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-detail-overview {
+    padding: 75px 7%;
+  }
+
+  .project-navigation {
+    padding: 45px 6%;
+    gap: 15px;
+  }
+
+  .project-navigation h3 {
+    font-size: 20px;
   }
 }
