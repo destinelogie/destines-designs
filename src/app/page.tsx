@@ -152,7 +152,10 @@ export default function Home() {
       <section className="contact" id="contact">
         <p className="section-label">HAVE SOMETHING IN MIND?</p>
         <h2>Let's make<br /><span>something happen.</span></h2>
-        <a href="mailto:hello@destinesdesigns.com" className="contact-link">
+        <a
+          href="mailto:hello@destinesdesigns.com?subject=Project%20Enquiry%20-%20Destine's%20Designs"
+          className="contact-link"
+        >
           START A PROJECT ↗
         </a>
         <div className="contact-decoration" aria-hidden="true">
@@ -160,13 +163,26 @@ export default function Home() {
         </div>
       </section>
 
-      <footer>
-        <Link href="/" className="logo">
-          <img src="/destines-logo-dark.svg" alt="Destine's Designs" />
-        </Link>
-        <p>Thoughtfully designed. Intentionally made.</p>
-        <p>© 2026 Destine's Designs</p>
+
+      <footer className="site-footer">
+        <div className="footer-top">
+          <Link href="/" className="logo">
+            <img src="/destines-logo-dark.svg" alt="Destine's Designs" />
+          </Link>
+
+          <div className="footer-links">
+            <Link href="/work">Portfolio</Link>
+            <Link href="/#services">Services</Link>
+            <a href="mailto:hello@destinesdesigns.com">Email ↗</a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>Thoughtfully designed. Intentionally made.</p>
+          <p>© 2026 Destine's Designs</p>
+        </div>
       </footer>
+
     </main>
   );
 }
