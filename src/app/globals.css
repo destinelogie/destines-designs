@@ -73,6 +73,7 @@ a {
 
 /* HERO */
 
+
 .hero {
   min-height: 650px;
   padding: 35px 7% 75px;
@@ -81,7 +82,9 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
 }
+
 
 .hero-top {
   display: flex;
@@ -168,10 +171,32 @@ a {
 
 /* INTRODUCTION */
 
+
 .intro {
   background-image: linear-gradient(to bottom right, #DEDBFF, white);
   padding: 110px 12%;
+  position: relative;
+  overflow: hidden;
 }
+
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/waves-dark.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 220%, 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro>* {
+  position: relative;
+  z-index: 1;
+}
+
 
 .intro h2,
 .services h2 {
@@ -437,9 +462,30 @@ a {
 /* SERVICES */
 
 .services {
+  position: relative;
+  overflow: hidden;
   background-image: linear-gradient(to bottom right, #DEDBFF, white);
   padding: 110px 12%;
 }
+
+.services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/waves-dark.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 220%, 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.services>* {
+  position: relative;
+  z-index: 1;
+}
+
 
 .services h2 {
   margin-bottom: 65px;
@@ -485,6 +531,25 @@ a {
   padding: 110px 12%;
 }
 
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/waves-light.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 220%, 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact>* {
+  position: relative;
+  z-index: 1;
+}
+
+
 .contact .section-label {
   color: var(--lavender);
 }
@@ -520,7 +585,7 @@ a {
   height: 180px;
   right: 5%;
   bottom: 0;
-  opacity: 0.15;
+  opacity: 100;
   pointer-events: none;
 }
 
@@ -612,7 +677,22 @@ footer p {
   .footer-bottom {
     gap: 10px;
   }
-}
+
+  .services::before {
+    background-size: 280%, 380%;
+    background-position: center;
+  }
+
+  .intro::before {
+    background-size: 280%, 100%;
+    background-position: center;
+  }
+
+  .contact::before {
+      background-size: 260%, 100%;
+        background-position: center;
+        }
+  }
 
 
 /* TABLET */
