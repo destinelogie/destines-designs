@@ -1,10 +1,11 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://destines-designs.vercel.app"),
-  
+
   verification: {
       google: "8jbYWy6L6HVYuPGNAAUhMxxuxEXRSuF_0Gh3c1PBJyk",
   },
@@ -70,7 +71,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        </body>
+        <GoogleAnalytics gaId="G-EVD6NYZ6Z0" />
     </html>
   );
 }
