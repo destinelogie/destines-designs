@@ -6,6 +6,7 @@ type Project = {
     description: string;
     className: string;
     image?: string;
+    status?: string;
 
     overview?: string;
     creativeDirection?: string;
@@ -143,6 +144,7 @@ export const projects: Project[] = [
         description: "A design project created for a cakes and pastries business.",
         className: "project-jalisas-cakes",
     },
+
     {
         number: "13",
         name: "Bachique J'ouvert",
@@ -150,7 +152,25 @@ export const projects: Project[] = [
         type: "client",
         description: "A bold digital experience for a Caribbean carnival brand.",
         className: "project-bachique",
+        image: "/projects/bachique.jpg",
+        status: "In Development",
+
+        overview:
+            "A digital experience developed for Bachique J'ouvert, a Caribbean carnival brand. The website is designed to bring the event's identity online, creating a central destination for event information, audience engagement and upcoming experiences.",
+
+        creativeDirection:
+            "A bold, energetic visual direction inspired by the vibrancy of Caribbean carnival culture. A dark foundation is paired with vivid pink, purple and cyan accents, creating contrast and movement throughout the experience.",
+
+        brandElements:
+            "The website incorporates dedicated event information, a countdown experience, VIP waitlist, Bachique 5K Warmup promotion, Memory Vault and merchandise section.",
+
+        applications:
+            "Custom-developed using Next.js and React, with Tailwind CSS styling. The experience is being built with responsive layouts and interactive elements to create a cohesive experience across devices.",
+
+        tools: ["Next.js", "React", "Tailwind CSS"],
+
     },
+
     {
         number: "14",
         name: "Futture Photography",
@@ -158,6 +178,13 @@ export const projects: Project[] = [
         type: "client",
         description: "An immersive portfolio experience for a photography brand.",
         className: "project-futture",
+        status: "In Development",
+        
+        overview: "A custom photography portfolio designed to showcase visual work through an immersive, image-led digital experience. The website places photography at the centre, allowing visitors to explore the gallery in a seamless and uninterrupted way.",
+        creativeDirection: "A minimal, editorial-inspired layout that keeps the focus on the imagery. The design uses a distinctive slash-inspired logo treatment and a clean visual structure to complement the photography rather than compete with it.",
+        brandElements: "A continuous gallery experience creates a fluid way to browse the photographer's work. The layout adapts to different devices, maintaining the visual impact of the photography across desktop and mobile.",
+        applications: "Custom-developed with Next.js, featuring responsive behaviour and a fixed logo. On desktop, the gallery uses horizontal scrolling with the logo in its original orientation. On mobile, the logo rotates 90 degrees to complement the vertical scrolling experience.",
+        tools: ["Next.js", "React", "CSS"],
     },
 
     // LOGO REVAMPS

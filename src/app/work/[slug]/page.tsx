@@ -67,6 +67,9 @@ async function ProjectContent({ params }: Props) {
         </Link>
 
         <p className="section-label">{project.category}</p>
+        {project.status && (
+          <p className="project-status">{project.status}</p>
+        )}
 
         <h1>
           {project.name}<span>.</span>
@@ -126,21 +129,33 @@ async function ProjectContent({ params }: Props) {
 
       {project.brandElements && (
         <section className="case-study-section case-study-alt">
-          <p className="section-label">04 / BRAND ELEMENTS</p>
-          <h2>More than just a logo.</h2>
-          <p className="case-study-copy">
-            {project.brandElements}
+          <p className="section-label">
+            {project.category.includes("Web Design")
+              ? "03 / WEBSITE EXPERIENCE"
+              : "04 / BRAND ELEMENTS"}
           </p>
+          <h2>
+            {project.category.includes("Web Design")
+              ? "Designed to flow."
+              : "More than just a logo."}
+          </h2>
+          <p className="case-study-copy">{project.brandElements}</p>
         </section>
       )}
 
       {project.applications && (
         <section className="case-study-section">
-          <p className="section-label">05 / BRAND APPLICATIONS</p>
-          <h2>Bringing the identity to life.</h2>
-          <p className="case-study-copy">
-            {project.applications}
+          <p className="section-label">
+            {project.category.includes("Web Design")
+              ? "04 / DEVELOPMENT"
+              : "05 / BRAND APPLICATIONS"}
           </p>
+          <h2>
+            {project.category.includes("Web Design")
+              ? "Built for the experience."
+              : "Bringing the identity to life."}
+          </h2>
+          <p className="case-study-copy">{project.applications}</p>
         </section>
       )}
 
