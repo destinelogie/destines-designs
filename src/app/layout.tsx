@@ -4,6 +4,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://destines-designs.vercel.app"),
+  
+  verification: {
+      google: "8jbYWy6L6HVYuPGNAAUhMxxuxEXRSuF_0Gh3c1PBJyk",
+  },
 
   title: {
     default: "Destine's Designs | Brand Identity & Web Design",
