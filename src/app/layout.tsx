@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  //metadataBase: new URL("https://www.destinesdesigns.com"),
+  metadataBase: new URL("https://destines-designs.vercel.app"),
 
   title: {
     default: "Destine's Designs | Brand Identity & Web Design",
@@ -29,10 +29,18 @@ export const metadata: Metadata = {
     title: "Destine's Designs | Brand Identity & Web Design",
     description:
       "Thoughtfully designed. Intentionally made. Explore brand identities, graphic design and custom website experiences by Destine's Designs.",
-    //url: "https://www.destinesdesigns.com",
+    url: "https://destines-designs.vercel.app",
     siteName: "Destine's Designs",
     locale: "en_TT",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Destine's Designs - Creative Design. Thoughtful Digital Experiences.",
+      },
+    ],
   },
 
   twitter: {
@@ -40,6 +48,7 @@ export const metadata: Metadata = {
     title: "Destine's Designs | Brand Identity & Web Design",
     description:
       "Distinctive brand identities and custom-coded websites for growing ideas.",
+    images: ["/og-image.png"],
   },
 
   robots: {
