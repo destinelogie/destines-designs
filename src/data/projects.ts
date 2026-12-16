@@ -1,4 +1,26 @@
-export const projects = [
+type Project = {
+    number: string;
+    name: string;
+    category: string;
+    type: "client" | "revamp" | "concept";
+    description: string;
+    className: string;
+    image?: string;
+
+    overview?: string;
+    creativeDirection?: string;
+    colourPalette?: {
+        name: string;
+        hex: string;
+    }[];
+    brandElements?: string;
+    applications?: string;
+    tools?: string[];
+    gallery?: string[];
+};
+
+
+export const projects: Project[] = [
     // FEATURED BRAND IDENTITY
     {
         number: "01",
@@ -8,6 +30,27 @@ export const projects = [
         description: "A fresh, vibrant visual identity built around personality and colour.",
         className: "project-citrus",
         image: "/projects/citrus.jpg",
+
+        overview:
+            "A vibrant and playful brand identity capturing the zest and energy of the Citrus concept through bold typography, bright colours and dynamic patterns.",
+
+        creativeDirection:
+            "The custom Jasmine Bloom typeface combines soft curves with a fresh, modern aesthetic, reflecting the cheerful and tangy personality of the brand.",
+
+        colourPalette: [
+            { name: "Purple Taupe", hex: "#3D3143" },
+            { name: "Purpureus", hex: "#7443B3" },
+            { name: "Isabelline", hex: "#EFEDE9" },
+            { name: "Sun Glow", hex: "#FFD035" },
+        ],
+
+        brandElements:
+            "Stylized lemon patterns introduce a playful visual element, reinforcing the brand's focus on freshness and vitality.",
+
+        applications:
+            "The identity extends across packaging, print materials and digital applications, demonstrating the versatility and consistency of the design system.",
+
+        tools: ["Adobe Illustrator", "Adobe Photoshop"],
     },
 
     // CLIENT WORK

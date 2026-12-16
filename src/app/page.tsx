@@ -1,20 +1,20 @@
+
 "use client";
 
-import { projects } from "@/data/projects";
+import Link from "next/link";
+import { projects, getProjectSlug } from "@/data/projects";
 
 const featuredProjects = projects.filter((project) =>
   ["Citrus", "Bachique J'ouvert", "Futture Photography", "Minus Forty Five"].includes(project.name)
 );
 
 export default function Home() {
-
-
   return (
     <main>
       <nav className="navbar">
-        <a href="#" className="logo">
+        <Link href="/" className="logo">
           <img src="/destines-logo-dark.svg" alt="Destine's Designs" />
-        </a>
+        </Link>
         <div className="nav-links">
           <a href="#work">Work</a>
           <a href="#services">Services</a>
@@ -65,7 +65,6 @@ export default function Home() {
         </p>
       </section>
 
-
       <section className="work-section" id="work">
         <div className="section-heading">
           <div>
@@ -80,7 +79,11 @@ export default function Home() {
 
         <div className="project-grid">
           {featuredProjects.map((project) => (
-            <article className="project-card" key={project.number}>
+            <Link
+              href={`/work/${getProjectSlug(project.name)}`}
+              className="project-card"
+              key={project.number}
+            >
               <div className="project-card-top">
                 <span className="project-number">{project.number}</span>
                 <span className="project-arrow">↗</span>
@@ -109,18 +112,16 @@ export default function Home() {
                   {project.description}
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 
         <div className="view-all-projects">
-          <a href="/work" className="text-link">
+          <Link href="/work" className="text-link">
             VIEW ALL PROJECTS <span>↗</span>
-          </a>
+          </Link>
         </div>
       </section>
-
-
 
       <section className="services" id="services">
         <p className="section-label">WHAT I CAN DO FOR YOU</p>
@@ -160,13 +161,12 @@ export default function Home() {
       </section>
 
       <footer>
-        <a href="#" className="logo">
+        <Link href="/" className="logo">
           <img src="/destines-logo-dark.svg" alt="Destine's Designs" />
-        </a>
+        </Link>
         <p>Thoughtfully designed. Intentionally made.</p>
         <p>© 2026 Destine's Designs</p>
       </footer>
     </main>
   );
 }
-
